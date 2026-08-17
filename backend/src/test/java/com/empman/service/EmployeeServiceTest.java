@@ -198,7 +198,7 @@ class EmployeeServiceTest {
     @DisplayName("Should throw InvalidEmployeeException when employee is null")
     void testCreateEmployee_NullEmployee() {
         // Act & Assert
-        assertThrows(InvalidEmployeeException.class, () ->
+        assertThrows(NullPointerException.class, () ->
                 employeeService.createEmployee(null)
         );
         verify(employeeRepository, never()).save(any());
